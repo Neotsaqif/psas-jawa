@@ -1,15 +1,18 @@
-[gd_scene load_steps=6 format=3 uid="uid://m1ainsceneuidfake"]
+[gd_scene load_steps=7 format=3 uid="uid://m1ainsceneuidfake"]
 
 [ext_resource type="Script" path="res://Scripts/GameManager.gd" id="1_gm"]
 [ext_resource type="PackedScene" path="res://Scenes/Base.tscn" id="2_base"]
 [ext_resource type="PackedScene" path="res://Scenes/UI.tscn" id="3_ui"]
 [ext_resource type="Script" path="res://Scripts/EnemyAI.gd" id="4_ai"]
 [ext_resource type="PackedScene" path="res://Scenes/GoldMine.tscn" id="5_mine"]
+[ext_resource type="Script" path="res://Scripts/CameraController.gd" id="6_cam"]
 
 [node name="Main" type="Node2D"]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(576, 324)
+script = ExtResource("6_cam")
+max_x = 1424.0
 
 [node name="GameManager" type="Node" parent="."]
 script = ExtResource("1_gm")
@@ -22,10 +25,10 @@ position = Vector2(100, 500)
 team = "player"
 
 [node name="EnemyBase" parent="." instance=ExtResource("2_base")]
-position = Vector2(1052, 500)
+position = Vector2(1900, 500)
 team = "enemy"
 
 [node name="GoldMine" parent="." instance=ExtResource("5_mine")]
-position = Vector2(576, 500)
+position = Vector2(1000, 500)
 
 [node name="UI" parent="." instance=ExtResource("3_ui")]

@@ -28,6 +28,9 @@ func _process(delta: float) -> void:
 		if miners < 3 and gold >= 25:
 			game_manager.enemy_gold -= 25
 			get_tree().call_group("spawner", "spawn_enemy_miner")
+		elif gold >= 200 and choice > 90:
+			game_manager.enemy_gold -= 200
+			get_tree().call_group("spawner", "spawn_enemy_giant")
 		elif gold >= 75 and choice > 50:
 			game_manager.enemy_gold -= 75
 			get_tree().call_group("spawner", "spawn_enemy_archer")

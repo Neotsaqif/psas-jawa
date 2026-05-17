@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var spawn_miner_btn = $Panel/VBoxContainer/SpawnMinerBtn
 @onready var spawn_sword_btn = $Panel/VBoxContainer/SpawnSwordBtn
 @onready var spawn_archer_btn = $Panel/VBoxContainer/SpawnArcherBtn
+@onready var spawn_giant_btn = $Panel/VBoxContainer/SpawnGiantBtn
 
 @onready var garrison_btn = $CommandPanel/HBoxContainer/GarrisonBtn
 @onready var defend_btn = $CommandPanel/HBoxContainer/DefendBtn
@@ -20,6 +21,7 @@ func _ready() -> void:
 	spawn_miner_btn.pressed.connect(func(): try_spawn("miner", 25))
 	spawn_sword_btn.pressed.connect(func(): try_spawn("sword", 50))
 	spawn_archer_btn.pressed.connect(func(): try_spawn("archer", 75))
+	spawn_giant_btn.pressed.connect(func(): try_spawn("giant", 200))
 	
 	garrison_btn.pressed.connect(func(): if game_manager: game_manager.set_player_command("garrison"))
 	defend_btn.pressed.connect(func(): if game_manager: game_manager.set_player_command("defend"))
@@ -37,3 +39,5 @@ func try_spawn(type: String, cost: int) -> void:
 			get_tree().call_group("spawner", "spawn_player_unit")
 		elif type == "archer":
 			get_tree().call_group("spawner", "spawn_player_archer")
+		elif type == "giant":
+			get_tree().call_group("spawner", "spawn_player_giant")

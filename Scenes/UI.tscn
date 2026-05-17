@@ -33,6 +33,10 @@ text = "Spawn Sword (50g)"
 layout_mode = 2
 text = "Spawn Archer (75g)"
 
+[node name="SpawnGiantBtn" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Spawn Giant (200g)"
+
 [node name="CommandPanel" type="Panel" parent="."]
 offset_left = 400.0
 offset_top = 10.0

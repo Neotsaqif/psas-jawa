@@ -9,6 +9,7 @@ var current_command: String = "attack" # attack, defend, garrison
 var unit_scene: PackedScene = preload("res://Scenes/Unit.tscn")
 var miner_scene: PackedScene = preload("res://Scenes/Miner.tscn")
 var archer_scene: PackedScene = preload("res://Scenes/Archer.tscn")
+var giant_scene: PackedScene = preload("res://Scenes/Giant.tscn")
 
 signal player_gold_changed(new_gold)
 
@@ -76,6 +77,20 @@ func spawn_enemy_archer() -> void:
 		unit.team = "enemy"
 		unit.global_position = get_node("/root/Main/EnemyBase").global_position + Vector2(-60, 80)
 		unit.get_node("ColorRect").color = Color(0.8, 0.2, 0.8)
+		get_node("/root/Main").add_child(unit)
+
+func spawn_player_giant() -> void:
+	if giant_scene:
+		var unit = giant_scene.instantiate()
+		unit.team = "player"
+		unit.global_position = get_node("/root/Main/PlayerBase").global_position + Vector2(60, 80)
+		get_node("/root/Main").add_child(unit)
+
+func spawn_enemy_giant() -> void:
+	if giant_scene:
+		var unit = giant_scene.instantiate()
+		unit.team = "enemy"
+		unit.global_position = get_node("/root/Main/EnemyBase").global_position + Vector2(-60, 80)
 		get_node("/root/Main").add_child(unit)
 
 func set_player_command(cmd: String) -> void:
