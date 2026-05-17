@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bsfbj6o6iq8oq"]
+
+[ext_resource type="Script" path="res://Scripts/Miner.gd" id="1_miner"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_miner"]
+size = Vector2(15, 30)
+
+[node name="Miner" type="CharacterBody2D"]
+script = ExtResource("1_miner")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_miner")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -7.5
+offset_top = -15.0
+offset_right = 7.5
+offset_bottom = 15.0
+color = Color(0.9, 0.9, 0.2, 1)

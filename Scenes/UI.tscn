@@ -7,7 +7,7 @@ script = ExtResource("1_ui")
 
 [node name="Panel" type="Panel" parent="."]
 offset_right = 200.0
-offset_bottom = 100.0
+offset_bottom = 150.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
 layout_mode = 1
@@ -19,8 +19,45 @@ grow_vertical = 2
 
 [node name="GoldLabel" type="Label" parent="Panel/VBoxContainer"]
 layout_mode = 2
-text = "Gold: 100"
+text = "Gold: 150"
 
-[node name="SpawnButton" type="Button" parent="Panel/VBoxContainer"]
+[node name="SpawnMinerBtn" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Spawn Miner (25g)"
+
+[node name="SpawnSwordBtn" type="Button" parent="Panel/VBoxContainer"]
 layout_mode = 2
 text = "Spawn Sword (50g)"
+
+[node name="SpawnArcherBtn" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Spawn Archer (75g)"
+
+[node name="CommandPanel" type="Panel" parent="."]
+offset_left = 400.0
+offset_top = 10.0
+offset_right = 750.0
+offset_bottom = 50.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CommandPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GarrisonBtn" type="Button" parent="CommandPanel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Garrison"
+
+[node name="DefendBtn" type="Button" parent="CommandPanel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Defend"
+
+[node name="AttackBtn" type="Button" parent="CommandPanel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Attack"
